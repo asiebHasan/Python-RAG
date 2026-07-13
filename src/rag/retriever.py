@@ -33,13 +33,7 @@ class ChromaRetriever(BaseRetriever):
     """ChromaDB vector store backend."""
 
     def __init__(self, collection_name: str = "documents", persist_dir: str = "./chroma_db") -> None:
-        self.client = chromadb.Client(
-            Settings(
-                chroma_db_impl="duckdb+parquet",
-                persist_directory=persist_dir,
-                anonymized_telemetry=False,
-            )
-        )
+        self.client = chromadb.PersistentClient(path=persist_dir)
         self.collection = self.client.get_or_create_collection(
             name=collection_name,
             metadata={"hnsw:space": "cosine"},

@@ -1,12 +1,18 @@
 """Configuration using Pydantic settings."""
 
+from pathlib import Path
+
+from dotenv import load_dotenv
 from pydantic_settings import BaseSettings
+
+# Load .env file into os.environ so all clients can read it
+load_dotenv(Path(__file__).parent.parent.parent / ".env")
 
 
 class RAGConfig(BaseSettings):
     """Central configuration for the RAG pipeline."""
 
-    model_config = {"env_prefix": "RAG_"}
+    model_config = {"env_prefix": "RAG_", "env_file": ".env", "env_file_encoding": "utf-8", "extra": "ignore"}
 
     # Embedding (HuggingFace)
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
