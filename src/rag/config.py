@@ -8,12 +8,11 @@ class RAGConfig(BaseSettings):
 
     model_config = {"env_prefix": "RAG_"}
 
-    # Embedding
-    embedding_model: str = "text-embedding-3-small"
-    embedding_dimensions: int = 1536
+    # Embedding (HuggingFace)
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
 
-    # LLM
-    llm_model: str = "gpt-4o-mini"
+    # LLM (Groq)
+    llm_model: str = "llama-3.3-70b-versatile"
     llm_temperature: float = 0.0
     llm_max_tokens: int = 2048
 
