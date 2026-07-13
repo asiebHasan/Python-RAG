@@ -4,7 +4,7 @@ from pathlib import Path
 
 from rag.chunker import ChunkingStrategy, get_chunker
 from rag.config import RAGConfig
-from rag.embedder import HuggingFaceEmbedder
+from rag.embedder import LocalEmbedder
 from rag.generator import GeneratedAnswer, Generator
 from rag.retriever import ChromaRetriever
 
@@ -19,7 +19,7 @@ class RAGPipeline:
             self.config.chunk_size,
             self.config.chunk_overlap,
         )
-        self.embedder = HuggingFaceEmbedder(
+        self.embedder = LocalEmbedder(
             model=self.config.embedding_model,
         )
         self.retriever = ChromaRetriever(

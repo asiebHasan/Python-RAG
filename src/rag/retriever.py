@@ -4,7 +4,6 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
 import chromadb
-from chromadb.config import Settings
 
 from rag.chunker import Chunk
 
@@ -32,7 +31,9 @@ class BaseRetriever(ABC):
 class ChromaRetriever(BaseRetriever):
     """ChromaDB vector store backend."""
 
-    def __init__(self, collection_name: str = "documents", persist_dir: str = "./chroma_db") -> None:
+    def __init__(
+        self, collection_name: str = "documents", persist_dir: str = "./chroma_db"
+    ) -> None:
         self.client = chromadb.PersistentClient(path=persist_dir)
         self.collection = self.client.get_or_create_collection(
             name=collection_name,

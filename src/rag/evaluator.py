@@ -69,22 +69,19 @@ class Evaluator:
         expected_words = set(expected.lower().split())
 
         # Faithfulness: answer words found in context
-        if answer_words:
-            faithfulness = len(answer_words & context_words) / len(answer_words)
-        else:
-            faithfulness = 0.0
+        faithfulness = (
+            len(answer_words & context_words) / len(answer_words) if answer_words else 0.0
+        )
 
         # Relevance: answer words found in expected
-        if answer_words:
-            relevance = len(answer_words & expected_words) / len(answer_words)
-        else:
-            relevance = 0.0
+        relevance = (
+            len(answer_words & expected_words) / len(answer_words) if answer_words else 0.0
+        )
 
         # Correctness: expected words found in answer
-        if expected_words:
-            correctness = len(expected_words & answer_words) / len(expected_words)
-        else:
-            correctness = 0.0
+        correctness = (
+            len(expected_words & answer_words) / len(expected_words) if expected_words else 0.0
+        )
 
         return {
             "faithfulness": faithfulness,

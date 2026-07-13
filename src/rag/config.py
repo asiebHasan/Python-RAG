@@ -12,7 +12,12 @@ load_dotenv(Path(__file__).parent.parent.parent / ".env")
 class RAGConfig(BaseSettings):
     """Central configuration for the RAG pipeline."""
 
-    model_config = {"env_prefix": "RAG_", "env_file": ".env", "env_file_encoding": "utf-8", "extra": "ignore"}
+    model_config = {
+        "env_prefix": "RAG_",
+        "env_file": ".env",
+        "env_file_encoding": "utf-8",
+        "extra": "ignore",
+    }
 
     # Embedding (HuggingFace)
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"

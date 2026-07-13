@@ -14,7 +14,9 @@ console = Console()
 
 
 @app.command()
-def ingest(path: Path = typer.Argument(..., help="Directory or file to ingest")) -> None:
+def ingest(  # noqa: B008
+    path: Path = typer.Argument(..., help="Directory or file to ingest")
+) -> None:
     """Ingest documents into the RAG store."""
     pipeline = RAGPipeline()
 
@@ -60,7 +62,9 @@ def query(question: str = typer.Argument(..., help="Question to ask")) -> None:
 
 
 @app.command()
-def evaluate(dataset: Path = typer.Argument(..., help="Eval dataset path (JSON)")) -> None:
+def evaluate(  # noqa: B008
+    dataset: Path = typer.Argument(..., help="Eval dataset path (JSON)")
+) -> None:
     """Run evaluation on a dataset."""
     import json
 
